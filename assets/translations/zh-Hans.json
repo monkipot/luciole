@@ -110,6 +110,7 @@
       "reset-column-visibility": "重置列显示状态",
       "reset-column-width": "重置列宽",
       "reset-column-widths": "重置所有列宽",
+      "search-field": "搜索框",
       "separator-missing": "此分隔线已不可用。",
       "show-all-columns": "显示所有列",
       "sibling-folders": "同级文件夹",
@@ -483,6 +484,7 @@
       "command-required": "解密 7z 和 RAR 压缩包需要安装 7-Zip 命令行工具（7zz 或 7z）。",
       "encrypted-links-unsupported": "暂不支持加密 7z 压缩包的链接元数据。",
       "extract-limit": "7-Zip 命令行工具无法在限制范围内解压此压缩包。",
+      "header-invalid": "7z 文件头损坏或不完整。",
       "header-unlock-failed": "无法解锁 7z 压缩包标头。",
       "listing-invalid": "7-Zip 命令行工具返回了无效的文件列表。",
       "members-unlock-failed": "无法解锁所选 7z 项目。",
@@ -2146,6 +2148,10 @@
       "no-results": "未找到匹配的设置。",
       "placeholder": "搜索设置",
       "title": "设置 - 搜索"
+    },
+    "search-field": {
+      "hint": "搜索或筛选时仍会显示",
+      "label": "搜索框"
     },
     "section": {
       "appearance": "外观",

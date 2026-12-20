@@ -174,7 +174,7 @@ namespace {
               },
               nullptr, nullptr
           ),
-          value.get(), work
+          value.get(), work, true
       );
       if (rar == RarInput::Rar4Encrypted || rar == RarInput::Rar5Encrypted) {
         // Libarchive cannot read encrypted RAR headers; the listing needs the password.
@@ -234,7 +234,7 @@ namespace {
         }
         return false;
       }
-      requireArchive(status, value.get(), work);
+      requireArchive(status, value.get(), work, true);
       if (single) {
         if (!xz && archive_filter_code(value.get(), 0) == ARCHIVE_FILTER_NONE) {
           throwFileError(FileErrorKind::InvalidArgument, i18n::tr("archive.reader.not-compressed"));
@@ -250,7 +250,7 @@ namespace {
     }
     void skip() {
       if (!sevenzip) {
-        requireArchive(archive_read_data_skip(value.get()), value.get(), work);
+        requireArchive(archive_read_data_skip(value.get()), value.get(), work, true);
       }
     }
   };
@@ -282,7 +282,7 @@ namespace {
       if (status == ARCHIVE_EOF) {
         break;
       }
-      requireArchive(status, raw.value.get(), work);
+      requireArchive(status, raw.value.get(), work, true);
       if (offset < 0 || static_cast<std::uint64_t>(offset) != total || size > budget - total) {
         throwFileError(FileErrorKind::Unsupported, i18n::tr("archive.reader.container-limit"));
       }
@@ -493,7 +493,7 @@ namespace {
       if (status == ARCHIVE_EOF) {
         break;
       }
-      requireArchive(status, reader.value.get(), reader.work);
+      requireArchive(status, reader.value.get(), reader.work, true);
       if (offset < 0
           || static_cast<std::uint64_t>(offset) < end
           || size > static_cast<std::uint64_t>(INT64_MAX) - static_cast<std::uint64_t>(offset)
@@ -706,6 +706,8 @@ luciole::archive_work::Prepared luciole::archive_work::extract(
   const bool open = mode == ExtractMode::Open;
   const auto [destinationParent, destinationName] =
       mode == ExtractMode::Publish ? destinationParts(destination) : std::pair<std::string, std::string>{"", "member"};
+  // Published payloads stage beside the output folder, outside anything conflict handling may replace, so a small
+  // temporary filesystem does not limit extraction.
   Stage stage(destinationParent);
   const auto containerPath = fs::path(stage.path) / "payload";
   if (::mkdir(containerPath.c_str(), 0700) != 0) {

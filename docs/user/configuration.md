@@ -75,6 +75,7 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom, sorti
 | `show_modified_caption` | `false` | Modified-time caption in Grid view |
 | `show_emblems` | `true` | File emblems |
 | `selection_gutters` | `true` | Keep visible gaps between adjacent selected tiles; disable for one connected selection block |
+| `thumbnail_checkerboard` | `true` | Checkerboard behind transparent areas of image and SVG thumbnails |
 | `show_file_tooltips` | `true` | Name, type, size and modified date when hovering files in the views. Applies live |
 | `show_hidden` | `false` | Hidden entries |
 | `show_backups` | `true` | Non-directory backup names ending in `~` |
@@ -104,6 +105,8 @@ All keys belong in `[browser]`. Dimensions are logical pixels. View, zoom, sorti
 | `always_show_full_path` | `false` | Show the current folder's absolute path or location URI in an editable field. Applies live |
 | `single_click_location_edit` | `false` | When breadcrumbs are shown, edit the path with a single click on the current breadcrumb or unused space |
 | `browse_archives` | `true` | Open browses supported archives in Luciole; `false` opens them in the default application. **Browse Archive** stays in the context menu |
+| `archive_format` | `"zip"` | `"zip"`, `"tar"`, `"tar_gzip"`, `"tar_bzip2"`, `"tar_zstd"`, `"tar_xz"` or `"seven_zip"`; the Compress dialog's starting format |
+| `archive_compression_level` | `"balanced"` | `"fast"`, `"balanced"` or `"maximum"`; the Compress dialog's starting preset |
 | `confirm_permanent_deletion` | `true` | Ask before permanently deleting, including `Shift+Delete` and selections in Trash; Empty Trash and unavailable-Trash selections always ask |
 | `confirm_drive_removal` | `true` | Ask before Safely Remove, Eject or Unmount from the sidebar or its context menu |
 | `show_permanent_deletion` | `false` | Also show Delete Permanently where Move to Trash is available; unavailable-Trash selections always offer Delete Permanently |
@@ -172,7 +175,7 @@ Name accepts `0` for automatic sizing or an integer from `160` through `16384`. 
 
 `"local"` skips network shares and FUSE mounts without a local disk, such as rclone, sshfs and gocryptfs. To get thumbnails on mounted shares such as `/mnt/media`, choose **Settings → Thumbnails → Show Thumbnails → All Locations**. Locations without a filesystem path stay cache-only; Luciole never downloads whole remote files for thumbnails.
 
-The size limit applies to image and PDF sources only. There is no pixel limit: the decoder's memory, CPU time and output limits decide, which admits phone photos up to about 200 megapixels. A video with an embedded cover image, such as one downloaded with `yt-dlp --embed-thumbnail`, shows that cover instead of a frame from the video. With `ffmpegthumbnailer` installed, new video thumbnails get its filmstrip edges; without it they stay plain. Transparent areas in file thumbnails show a checkerboard. Settings can inspect and clear the cache, and existing shared thumbnails are reused.
+The size limit applies to image and PDF sources only. There is no pixel limit: the decoder's memory, CPU time and output limits decide, which admits phone photos up to about 200 megapixels. A video with an embedded cover image, such as one downloaded with `yt-dlp --embed-thumbnail`, shows that cover instead of a frame from the video. With `ffmpegthumbnailer` installed, new video thumbnails get its filmstrip edges; without it they stay plain. Transparent areas in file thumbnails show a checkerboard unless `thumbnail_checkerboard` is off. Settings can inspect and clear the cache, and existing shared thumbnails are reused.
 
 ## Language
 

@@ -268,7 +268,8 @@
     "limit": {
       "pages": "Browser page limit reached.",
       "tabs": "Close a tab before opening another.",
-      "tabs-window": "Close a tab before opening another window."
+      "tabs-window": "Close a tab before opening another window.",
+      "windows": "The eight-window limit has been reached."
     },
     "setup": {
       "select-placeholder": "Select…"
@@ -350,6 +351,7 @@
     "error": {
       "backend-failed": "Archive backend failed.",
       "cancelled": "Archive operation cancelled.",
+      "damaged": "The archive is damaged or incomplete.",
       "expanded-size-limit": "Archive exceeds the expanded-size limit.",
       "extract-start-failed": "Could not start extraction.",
       "item-open-failed": "Could not open archive item",
@@ -2261,6 +2263,10 @@
       "hint": "For example: foot or kitty. Leave empty to use $TERMINAL, then automatic discovery.",
       "label": "Terminal Command"
     },
+    "thumbnail-checkerboard": {
+      "hint": "Show a checkerboard behind transparent areas of thumbnails",
+      "label": "Transparency Checkerboard"
+    },
     "thumbnail-size-limit": {
       "hint": "Larger files get no thumbnail; video and audio are not limited",
       "label": "Thumbnail Source Size Limit"
@@ -3009,6 +3015,7 @@
       "remove-merged-failed": "Could not remove empty merged source folder",
       "remove-staging-failed": "Could not remove staging before merging: {name}",
       "replace-removes-source": "Replacement would remove the transfer source.",
+      "replace-unsupported": "This filesystem cannot safely replace existing items. Choose Keep Both or Skip.",
       "source-changed": "The source folder changed.",
       "source-replaced": "The source folder moved or was replaced.",
       "special-file": "Special files cannot be transferred.",

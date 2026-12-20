@@ -4,7 +4,7 @@ Create, browse and extract archives without leaving Luciole.
 
 ## Create an archive
 
-Select native files or folders and choose **Compress**. Luciole creates ZIP, TAR and 7z archives. Compressed TAR variants (gzip, bzip2, XZ, Zstandard) depend on the installed archive library. When creating compressed archives, you can choose between Fast, Balanced and Maximum compression presets; uncompressed TAR skips this choice.
+Select native files or folders and choose **Compress**. Luciole creates ZIP, TAR and 7z archives. Compressed TAR variants (gzip, bzip2, XZ, Zstandard) depend on the installed archive library. When creating compressed archives, you can choose between Fast, Balanced and Maximum compression presets; uncompressed TAR skips this choice. The dialog opens on the format and preset you last used.
 
 Symbolic links are stored as links with their original target text, not their contents. Absolute, outside-folder, missing and cyclic targets can be archived this way.
 
@@ -31,7 +31,7 @@ Select files or folders in the archive, then drag the selection onto a folder or
 
 Luciole prepares the selection in private temporary storage when the receiver requests it. Large selections may take time and need free space in `TMPDIR`. The receiving file manager handles name conflicts and the final copy. Keep Luciole running until the receiving application has finished. Cancelled drags that never reach a destination discard their prepared files; successfully dropped temporary files remain until Luciole exits.
 
-Luciole also registers itself for archive types, so you can choose it as the default application for archives, for example to open ones downloaded in a chat app. `luciole path/to/archive.zip` does the same from a terminal: Luciole opens the archive's folder and browses the archive there.
+You can choose Luciole as the default application for archives or run `luciole path/to/archive.zip` from a terminal. Luciole opens the containing folder and browses the archive there. It also checks the detected file type, so a ZIP file with a name like `package.xdc` opens the same way.
 
 ## Extract
 

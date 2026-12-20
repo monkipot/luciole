@@ -281,7 +281,7 @@ void WorkspaceApplication::open(const luciole::InstanceRequest& request) {
     }
   }
   for (const auto& location : request.locations) {
-    const auto tab = newTab(window, location);
+    const auto tab = newTab(window, location, PageSource::Launch);
     if (!tab) {
       break;
     }
@@ -326,7 +326,7 @@ void WorkspaceApplication::show(const luciole::FileManagerRequest& request) {
   }
   luciole::TabId first = 0;
   for (auto& [folder, items] : groups) {
-    const auto tab = newTab(window, folder);
+    const auto tab = newTab(window, folder, items.empty() ? PageSource::Launch : PageSource::Folder);
     if (!tab) {
       break;
     }
@@ -496,6 +496,7 @@ bool WorkspaceApplication::running() {
   // Without a window every job is cancelled, as closing the last window always did; the application exits once
   // they stop.
   if (!live) {
+    // Retire drag sources before archive jobs clean the stages their exports point to.
     m_clipboard.cancelDrag(true);
     m_hub.shutdown();
   }
@@ -963,6 +964,7 @@ void WorkspaceApplication::dispatch(InputDispatcher& dispatcher, const PointerEv
 }
 
 luciole::WindowId WorkspaceApplication::newWindow(std::unique_ptr<FileChooserSession> chooser) {
+  // Check the shared limits before creating a Wayland surface.
   if (m_model.openTabCount() >= luciole::TabWorkspace::tabLimit || m_pages.size() >= pageLimit) {
     return 0;
   }
@@ -1059,7 +1061,8 @@ luciole::WindowId WorkspaceApplication::browsingWindow() const {
 }
 
 luciole::TabId WorkspaceApplication::newTab(
-    luciole::WindowId window, std::optional<luciole::Location> location, luciole::TabId duplicate, bool activate
+    luciole::WindowId window, std::optional<luciole::Location> location, PageSource source, luciole::TabId duplicate,
+    bool activate
 ) {
   if (m_pages.size() >= pageLimit) {
     return 0;
@@ -1069,7 +1072,7 @@ luciole::TabId WorkspaceApplication::newTab(
   if (!id) {
     return 0;
   }
-  return createPage(window, id, std::move(location), duplicate, previous);
+  return createPage(window, id, std::move(location), duplicate, previous, source);
 }
 
 luciole::TabId WorkspaceApplication::newPane(
@@ -1083,12 +1086,12 @@ luciole::TabId WorkspaceApplication::newPane(
   if (!id) {
     return 0;
   }
-  return createPage(window, id, std::move(location), duplicate, previous);
+  return createPage(window, id, std::move(location), duplicate, previous, PageSource::Folder);
 }
 
 luciole::TabId WorkspaceApplication::createPage(
     luciole::WindowId window, luciole::TabId id, std::optional<luciole::Location> location, luciole::TabId duplicate,
-    luciole::TabId previous
+    luciole::TabId previous, PageSource source
 ) {
   auto& host = *m_hosts.at(window);
   auto settings = duplicate                    ? m_pages.at(duplicate)->options()
@@ -1175,7 +1178,13 @@ luciole::TabId WorkspaceApplication::createPage(
     }
     return std::nullopt;
   });
-  page->initialize(location ? std::optional(location->uri()) : std::nullopt);
+  if (!location) {
+    page->browser().home();
+  } else if (source == PageSource::Launch) {
+    page->openLaunchLocation(*location);
+  } else {
+    page->open(*location);
+  }
   if (duplicate) {
     page->duplicateFrom(*m_pages.at(duplicate));
   }
@@ -1235,14 +1244,14 @@ void WorkspaceApplication::execute(
   case WorkspaceCommand::NewBackgroundTab: {
     const bool activate =
         command == WorkspaceCommand::NewTab || (command == WorkspaceCommand::OpenTab && page.options().switchToNewTab);
-    if (!newTab(window, destination ? destination : page.location(), 0, activate)) {
+    if (!newTab(window, destination ? destination : page.location(), PageSource::Folder, 0, activate)) {
       page.workspaceError(i18n::tr("app.limit.tabs"));
     }
     break;
   }
   case WorkspaceCommand::Duplicate: {
     const auto record = m_model.windows().at(window);
-    const auto cloned = newTab(window, m_pages.at(record.primary)->location(), record.primary);
+    const auto cloned = newTab(window, m_pages.at(record.primary)->location(), PageSource::Folder, record.primary);
     if (cloned && record.secondary) {
       const auto auxiliary = newPane(window, m_pages.at(*record.secondary)->location(), *record.secondary);
       m_model.resize(window, record.fraction);

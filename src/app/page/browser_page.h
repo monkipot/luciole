@@ -120,7 +120,7 @@ public:
   // The system font changed: rebuild the file views and lay out the window and its popup again.
   void fontChanged();
 
-  bool initialize(const std::optional<std::string>& initialLocation);
+  void openLaunchLocation(const luciole::Location& location);
 
   // Select `items` once the current folder finishes loading; optionally open their Properties.
   void revealItems(std::vector<luciole::Location> items, bool properties);
@@ -517,7 +517,7 @@ private:
                               m_dragDrop};
   DragDropController m_dragDrop{*this,   m_connection, m_pins,    m_transferController, m_thumbnails,
                                 m_icons, m_miller,     m_sidebar, m_locationBar};
-  ArchiveController m_archiveController{*this, m_launcher, m_icons, m_connection, m_dragDrop};
+  ArchiveController m_archiveController{*this, m_launcher, m_icons, m_connection, m_dragDrop, m_preferences};
   FileKeyboardController m_fileKeys{*this, m_textInput, m_miller, m_menuController, m_locationBar, m_statusBar};
   StatusBarController m_statusBar{*this, m_animations, m_pins, m_settingsController, m_fileKeys};
   std::size_t m_gridZoom = 1;
