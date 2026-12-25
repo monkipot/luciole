@@ -20,7 +20,6 @@ namespace luciole {
     float sectionHeaderHeight() const override;
     std::unique_ptr<Node> createSectionHeader() override;
     void bindSectionHeader(Node& header, std::size_t section) override;
-    std::string itemTooltip(std::size_t index) const override;
     [[nodiscard]] std::unique_ptr<Node> createTile() override;
     std::unique_ptr<Node> createDecoration() override;
     void bindDecoration(Node& decoration, const VirtualGridDecorationLayout& layout) override;
@@ -52,7 +51,6 @@ namespace luciole {
       m_presentation = presentation;
       m_readOnly = readOnly;
     }
-    void setFileTooltipsEnabled(bool enabled) { m_showFileTooltips = enabled; }
     void setGridIconSize(float size) { m_gridIconSize = size; }
     // List and Columns rows; 0 keeps the view's default size.
     void setRowIconSize(int size) { m_rowIconSize = size; }
@@ -104,7 +102,6 @@ namespace luciole {
     std::function<void()> m_cancelDrag;
     BrowsePresentation m_presentation;
     std::optional<bool> m_readOnly;
-    bool m_showFileTooltips = true;
     bool m_folderSizes = false;
     float m_gridIconSize = static_cast<float>(kDefaultGridIconSize);
     int m_rowIconSize = 0;
